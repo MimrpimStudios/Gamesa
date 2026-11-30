@@ -32,12 +32,8 @@ func _on_animation_finished(anim_name: StringName) -> void:
 			await get_tree().create_timer(3.5).timeout
 			animation_player_2.play("fade/fade_black")
 	if anim_name == "car_anim":
-		await get_tree().create_timer(0.5).timeout
 		player_collision_shape_2d.disabled = false
 		global_var.player_gravity = true
-		await get_tree().create_timer(0.1).timeout
-		global_var.player_movement = true
-		await get_tree().create_timer(0.5).timeout
 		play("camera_out")
 	if anim_name == "camera_out":
 		global_var.player_movement = true

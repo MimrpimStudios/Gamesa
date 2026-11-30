@@ -429,7 +429,7 @@ visible = false
 
 [node name="Camera2D" type="Camera2D" parent="Car/Player"]
 offset = Vector2(0, -30)
-zoom = Vector2(6, 6)
+zoom = Vector2(5, 5)
 limit_smoothed = true
 position_smoothing_enabled = true
 position_smoothing_speed = 10.0
@@ -490,7 +490,6 @@ libraries = {
 }
 
 [node name="CanvasModulate" type="CanvasModulate" parent="AnimationPlayer2"]
-color = Color(0, 0, 0, 1)
 
 [node name="TileMapLayer3" type="TileMapLayer" parent="."]
 position = Vector2(-5948, -318)
