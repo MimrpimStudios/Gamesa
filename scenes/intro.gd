@@ -83,31 +83,5 @@ func _on_audio_stream_player_finished() -> void:
 func _input(event):
 	if event is InputEventKey and event.is_pressed():
 		if event.physical_keycode == KEY_ESCAPE:
-			_moje_akce()
-	if can_skip:
-		# Zkontrolujeme, jestli jde o stisk klávesy (a ne o pohyb myši apod.)
-		# event.is_pressed() zajistí, že kód proběhne jen při zmáčknutí, ne při puštění klávesy
-		if event is InputEventKey and event.is_pressed():
-			
-			# Zde definujeme seznam fyzických kláves, které chceme ignorovat
-			var ignorovane_klavesy = [
-				KEY_VOLUMEUP,
-				KEY_VOLUMEDOWN,
-				KEY_VOLUMEMUTE,
-				KEY_MEDIANEXT,
-				KEY_MEDIAPREVIOUS,
-				KEY_MEDIAPLAY,
-				KEY_MEDIASTOP
-			]
-			
-			# Pokud je zmáčknutá klávesa v našem seznamu ignorovaných, ukončíme funkci
-			if event.physical_keycode in ignorovane_klavesy:
-				return
-				
-			# ---- TADY UŽ MŮŽEŠ DĚLAT COKOLIV CHCEŠ ----
-			print("Byla zmáčknuta platná klávesa: ", event.as_text())
-			_moje_akce()
-
-func _moje_akce():
-	# Zde bude tvůj kód, který se má spustit
-	get_tree().change_scene_to_file("res://scenes/main.tscn")
+			await get_tree().process_frame
+			get_tree().change_scene_to_file("res://scenes/main.tscn")

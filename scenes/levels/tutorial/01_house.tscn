@@ -82,12 +82,12 @@ text = "YOU ARE MOVING BY
 label_settings = ExtResource("9_liqfr")
 
 [node name="Label2" type="Label" parent="Hints"]
-offset_left = 452.0
+offset_left = 468.0
 offset_top = 326.0
-offset_right = 559.0
+offset_right = 557.0
 offset_bottom = 357.0
-text = "OPENING DOOR BY 
-      \"E\" OR \"I\""
+text = "OPEN DOOR BY 
+   \"E\" OR \"I\""
 label_settings = ExtResource("9_liqfr")
 
 [node name="Camera2D" type="Camera2D" parent="."]
