@@ -113,6 +113,14 @@ script = null
 [node name="SavingLabel" parent="Screen" index="2"]
 visible = false
 
+[node name="Label2" type="Label" parent="Screen"]
+offset_right = 110.0
+offset_bottom = 28.0
+text = "Tip: press \"esc\" for skipping this intro..."
+label_settings = SubResource("LabelSettings_t1qkj")
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Killzone" parent="." instance=ExtResource("11_37iue")]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Killzone"]

@@ -7,17 +7,25 @@ extends Node2D
 @onready var label: Label = $Player/Label2
 @onready var collision_shape_2d: CollisionShape2D = $Player/CollisionShape2D
 @onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
+@onready var tip: Label = $Screen/Label2
 
 const DRUM_LOOP = preload("uid://bhwbubaca3864")
-
+var file_path: String = "user://intro_tip.bool"
 var camera = true
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	tip.hide()
 	gamesa_logo.hide()
 	mimrpim_studios.hide()
 	label.hide()
-	
+	if not FileAccess.file_exists(file_path):
+		var file = FileAccess.open(file_path, FileAccess.WRITE)
+		file.store_string("True")
+		file.close()
+		tip.hide()
+	else:
+		show_tip()
 	if global_var.intro_play:
 		await get_tree().create_timer(3).timeout
 		mimrpim_studios.show()
@@ -89,3 +97,9 @@ func _input(event):
 		if event.physical_keycode == KEY_ESCAPE:
 			await get_tree().process_frame
 			get_tree().change_scene_to_file("res://scenes/main.tscn")
+
+func show_tip() -> void:
+	await get_tree().create_timer(3).timeout
+	tip.show()
+	await get_tree().create_timer(5).timeout
+	tip.hide()
