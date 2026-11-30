@@ -10,7 +10,8 @@ var commands = [
 	"level",
 	"exit",
 	"crash",
-	"timescale"
+	"timescale",
+	"taxi"
 ]
 var syntax = [
 	" - Shows all available commands",
@@ -129,6 +130,12 @@ func _on_line_edit_text_submitted(text: String) -> void:
 	elif command == "timescale":
 		Engine.time_scale = float(arg1)
 		rich_text_label.append_text("Timescale of engine is changet to " + arg1 + " \n")
+	elif command == "taxi":
+		global_var.play_car = not global_var.play_car
+		if global_var.play_car:
+			rich_text_label.append_text("Turned on!\n")
+		else:
+			rich_text_label.append_text("Turned off...\n")
 	line_edit.clear()
 	line_edit.release_focus()
 	await get_tree().create_timer(0.1).timeout
