@@ -86,8 +86,8 @@ emoji_menu_enabled = false
 
 [node name="IconCmd" type="TextureRect" parent="UI_Container/Panel"]
 layout_mode = 0
-offset_right = 128.0
-offset_bottom = 128.0
+offset_right = 64.0
+offset_bottom = 64.0
 texture = ExtResource("3_whr0r")
 expand_mode = 1
 stretch_mode = 6
