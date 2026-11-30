@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://dedp3guwfmtim"]
+[gd_scene load_steps=6 format=3 uid="uid://dedp3guwfmtim"]
 
 [ext_resource type="Script" uid="uid://da5fbg8kmm5ao" path="res://scripts/debug_console.gd" id="1_hpx2j"]
 [ext_resource type="FontFile" uid="uid://bsfa8tx5aqdke" path="res://assets/GamesaTestFont.ttf" id="2_2j26c"]
+[ext_resource type="Texture2D" uid="uid://c8tpuvsl2a0d1" path="res://assets/Textures/icons/icon_cmd.svg" id="3_whr0r"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_whr0r"]
 font = ExtResource("2_2j26c")
@@ -82,5 +83,13 @@ theme_override_font_sizes/font_size = 32
 placeholder_text = "Enter command..."
 context_menu_enabled = false
 emoji_menu_enabled = false
+
+[node name="IconCmd" type="TextureRect" parent="UI_Container/Panel"]
+layout_mode = 0
+offset_right = 128.0
+offset_bottom = 128.0
+texture = ExtResource("3_whr0r")
+expand_mode = 1
+stretch_mode = 6
 
 [connection signal="text_submitted" from="UI_Container/Panel/LineEdit" to="." method="_on_line_edit_text_submitted"]
