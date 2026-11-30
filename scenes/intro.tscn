@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=4 uid="uid://c8oxdwwot3st"]
+[gd_scene load_steps=16 format=4 uid="uid://c8oxdwwot3st"]
 
 [ext_resource type="Script" uid="uid://dkowjvfiewjuf" path="res://scenes/intro.gd" id="1_es01l"]
 [ext_resource type="PackedScene" uid="uid://1owrk12137ps" path="res://scenes/rat.tscn" id="1_yjqpq"]
@@ -7,6 +7,7 @@
 [ext_resource type="TileSet" uid="uid://nkiilvnqyc1g" path="res://assets/resources/tilesets/tileset01_nocolision.res" id="4_wfs7u"]
 [ext_resource type="Texture2D" uid="uid://dqyjk2sbqbhrm" path="res://assets/Textures/Mimrpim_studios.png" id="6_0naf5"]
 [ext_resource type="Script" uid="uid://c6ey2s4gt3xje" path="res://scenes/player_gravity_only.gd" id="6_bu1yb"]
+[ext_resource type="Texture2D" uid="uid://drfhtk1dqp13v" path="res://assets/Textures/gamesa_logo_alpha_bg00086400.png" id="7_m3r7s"]
 [ext_resource type="FontFile" uid="uid://bsfa8tx5aqdke" path="res://assets/GamesaTestFont.ttf" id="8_bu1yb"]
 [ext_resource type="PackedScene" uid="uid://cbcrqqtuhxedo" path="res://scenes/car.tscn" id="9_t1qkj"]
 [ext_resource type="PackedScene" uid="uid://g8ih83bl2c2w" path="res://scenes/screen.tscn" id="10_272cy"]
@@ -60,13 +61,18 @@ sit = false
 move = null
 direction = 0
 
+[node name="GamesaLogo" type="Sprite2D" parent="Player"]
+scale = Vector2(0.16, 0.16)
+texture = ExtResource("7_m3r7s")
+offset = Vector2(0, -200)
+
 [node name="MimrpimStudios" type="Sprite2D" parent="Player"]
+visible = false
 position = Vector2(-1.7523766e-05, -26.999983)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("6_0naf5")
 
 [node name="Label2" type="Label" parent="Player"]
-visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5

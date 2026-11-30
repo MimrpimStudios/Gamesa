@@ -1,6 +1,7 @@
 extends Node2D
 
 @onready var mimrpim_studios: Sprite2D = $Player/MimrpimStudios
+@onready var gamesa_logo: Sprite2D = $Player/GamesaLogo
 @onready var player: CharacterBody2D = $Player
 @onready var camera_2d: Camera2D = %Camera2D
 @onready var label: Label = $Player/Label2
@@ -9,15 +10,14 @@ extends Node2D
 
 const DRUM_LOOP = preload("uid://bhwbubaca3864")
 
-var can_skip = false
 var camera = true
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	if FileAccess.file_exists("user://savefile.save"):
-		can_skip = true
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	gamesa_logo.hide()
 	mimrpim_studios.hide()
 	label.hide()
+	
 	if global_var.intro_play:
 		await get_tree().create_timer(3).timeout
 		mimrpim_studios.show()
@@ -36,6 +36,10 @@ func _ready() -> void:
 		label.show()
 		await get_tree().create_timer(1.5).timeout
 		label.hide()
+		await get_tree().create_timer(1.5).timeout
+		gamesa_logo.show()
+		await get_tree().create_timer(1.5).timeout
+		gamesa_logo.hide()
 		await get_tree().create_timer(3).timeout
 		
 		player.direction = 1
