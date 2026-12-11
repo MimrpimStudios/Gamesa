@@ -43,7 +43,7 @@ func _process(_delta: float) -> void:
 func story_01():
 	player_anim.play("sitting")
 	await get_tree().create_timer(3).timeout
-	dialog_player.text = "Go, paladin go!".to_upper()
+	dialog_player.text = "Go, paladin, go!".to_upper()
 	await get_tree().create_timer(3).timeout
 	dialog_player.text = ""
 	await get_tree().create_timer(1).timeout
@@ -65,8 +65,8 @@ func story_01():
 	await get_tree().create_timer(0.9).timeout
 	player.direction = 0
 	await get_tree().create_timer(1.5).timeout
-	dialog_mother.text = "Listen cearfuly...\nI need you to go to the\n pharmacy in the town...".to_upper()
-	await get_tree().create_timer(8).timeout
+	dialog_mother.text = "Listen carefully.\nI need you to go to the\n pharmacy in the town...".to_upper()
+	await get_tree().create_timer(5.5).timeout
 	dialog_mother.text = ""
 	await get_tree().create_timer(0.5).timeout
 	dialog_mother.text = "and get some pills.".to_upper()
