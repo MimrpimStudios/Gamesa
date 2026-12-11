@@ -37,8 +37,8 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 4, 8.5),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": ["", "I WAS STOLEN
-BY SOME THIEFS
+"values": ["", "I WAS KIDNAPPED
+BY SOME THIEVES
 AND ESCAPED!!!", ""]
 }
 tracks/1/type = "value"
@@ -63,7 +63,7 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 1, 3, 10, 14),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1),
 "update": 1,
-"values": ["", "Any problems?", "", "OH, Come WITH ME!
+"values": ["", "Any problems?", "", "OH, COME WITH ME!
 QUICKLY!", ""]
 }
 tracks/3/type = "value"

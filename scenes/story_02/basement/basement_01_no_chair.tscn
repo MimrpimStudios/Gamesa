@@ -71,8 +71,8 @@ offset_left = -52.0
 offset_top = -75.0
 offset_right = 79.0
 offset_bottom = -27.0
-text = "You are free...
-Try to get out of here quickly."
+text = "YOU ARE FREE...
+TRY TO GET OUT OF HERE QUICKLY."
 label_settings = ExtResource("10_n8jqm")
 horizontal_alignment = 1
 vertical_alignment = 1

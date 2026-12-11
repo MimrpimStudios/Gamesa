@@ -8,7 +8,7 @@ extends Node
 const PLAYER_ROPE_CHAIR_BROKEN = preload("uid://c3y05odf08dpn")
 
 # Původní text si uložíme jako šablonu
-const BASE_TEXT: String = "Jump %d times \nto be free..."
+const BASE_TEXT: String = "Jump %d times \nto break free..."
 
 var jump_count: int = 0
 var is_changing_scene: bool = false
