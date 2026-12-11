@@ -20,8 +20,8 @@ offset_right = 13.0
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
-text = "GAM HAVE A SECRET BROTHER...
-HIS NAME IS MESS 
+text = "GAM HAS A SECRET BROTHER...
+HIS NAME IS MESS
 (GAM+MESS-M-S+A=GAMESA)"
 label_settings = SubResource("LabelSettings_unya1")
 horizontal_alignment = 1

@@ -19,10 +19,12 @@ offset_right = 13.0
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
-text = "TRY USE THE ` KEY 
+text = "TRY USING THE ` KEY
 (IT IS UNDER THE ESC KEY)
-FOR CHEATS (USE \"HELP\" FOR HELP)"
+FOR CHEATS
+(TYPE \"HELP\" FOR COMMANDS)"
 label_settings = SubResource("LabelSettings_wwp21")
+horizontal_alignment = 1
 script = ExtResource("2_0ekms")
 time = 10.0
 scene = "res://scenes/post/label11.tscn"

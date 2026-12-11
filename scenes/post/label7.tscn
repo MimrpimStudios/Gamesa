@@ -26,7 +26,7 @@ offset_right = 13.0
 offset_bottom = 11.5
 grow_horizontal = 2
 grow_vertical = 2
-text = "AND WHAT THE BOXES?"
+text = "AND WHAT ABOUT THE BOXES?"
 label_settings = SubResource("LabelSettings_f7ctc")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -35,7 +35,7 @@ time = 7.0
 scene = "res://scenes/post/label8.tscn"
 
 [node name="Player_old" type="Sprite2D" parent="."]
-position = Vector2(-227, 272)
+position = Vector2(-79, 283)
 scale = Vector2(21.3125, 21.3125)
 texture = ExtResource("3_7168q")
 
