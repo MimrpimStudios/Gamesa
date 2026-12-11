@@ -314,9 +314,9 @@ horizontal_alignment = 1
 
 [node name="Label8" type="Label" parent="."]
 offset_left = 10165.0
-offset_top = -452.0
+offset_top = -449.0
 offset_right = 10178.0
-offset_bottom = -404.0
+offset_bottom = -401.0
 text = " |
 \\ /
 "
