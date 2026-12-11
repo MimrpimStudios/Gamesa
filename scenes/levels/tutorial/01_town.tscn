@@ -419,59 +419,6 @@ follow_viewport_enabled = false
 
 [node name="Hints" type="Node" parent="."]
 
-[node name="Label" type="Label" parent="Hints"]
-offset_left = 539.0
-offset_top = 327.0
-offset_right = 702.0
-offset_bottom = 358.0
-text = "FOR SPRINTING YOU CAN 
-PRESS LEFT OR RIGHT SHIFT"
-label_settings = ExtResource("19_usm4b")
-
-[node name="Label2" type="Label" parent="Hints"]
-offset_left = 808.0
-offset_top = 308.0
-offset_right = 915.0
-offset_bottom = 356.0
-text = "YOU CAN JUMP BY 
-\"W\" \"SPACE\" OR 
-BY ARROW UP"
-label_settings = ExtResource("19_usm4b")
-
-[node name="Label3" type="Label" parent="Hints"]
-offset_left = 832.0
-offset_top = 402.0
-offset_right = 876.0
-offset_bottom = 450.0
-text = "SPIKES 
-ARE 
-DEADLY"
-label_settings = ExtResource("19_usm4b")
-
-[node name="Label5" type="Label" parent="Hints"]
-offset_left = 1583.0
-offset_top = 137.0
-offset_right = 1741.0
-offset_bottom = 185.0
-text = "THERE IS NO FALL DAMAGE"
-label_settings = ExtResource("19_usm4b")
-
-[node name="Label6" type="Label" parent="Hints"]
-offset_left = 1961.0
-offset_top = 324.0
-offset_right = 2119.0
-offset_bottom = 372.0
-text = "AVOID CARS"
-label_settings = ExtResource("19_usm4b")
-
-[node name="Label4" type="Label" parent="Hints"]
-offset_left = 1403.0
-offset_top = 336.0
-offset_right = 1617.0
-offset_bottom = 350.0
-text = "TRY FIND A WAY AROUND THE HOLE..."
-label_settings = ExtResource("19_usm4b")
-
 [node name="Killzone" parent="." instance=ExtResource("4_x875n")]
 position = Vector2(497, 271)
 
@@ -619,6 +566,55 @@ script = ExtResource("13_ysrfm")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="ToFall"]
 position = Vector2(3199, 42)
 shape = SubResource("RectangleShape2D_6t27d")
+
+[node name="Hints2" type="Node" parent="."]
+
+[node name="Label2" type="Label" parent="Hints2"]
+offset_left = 806.0
+offset_top = 302.0
+offset_right = 913.0
+offset_bottom = 350.0
+text = "JUMP WITH 'W'
+'SPACE'
+OR UP ARROW"
+label_settings = ExtResource("19_usm4b")
+horizontal_alignment = 1
+
+[node name="Label7" type="Label" parent="Hints2"]
+offset_left = 555.0
+offset_top = 291.0
+offset_right = 709.0
+offset_bottom = 339.0
+text = "PRESS 'ESC' TO PAUSE
+(AUTO-SAVING IS
+INDICATED IN THE CORNER)"
+label_settings = ExtResource("19_usm4b")
+horizontal_alignment = 1
+
+[node name="Label4" type="Label" parent="Hints2"]
+offset_left = 1443.0
+offset_top = 296.0
+offset_right = 1589.0
+offset_bottom = 327.0
+text = "TRY TO FIND ANOTHER
+WAY AROUND THE HOLE..."
+label_settings = ExtResource("19_usm4b")
+
+[node name="Label5" type="Label" parent="Hints2"]
+offset_left = 1647.0
+offset_top = 137.0
+offset_right = 1805.0
+offset_bottom = 185.0
+text = "THERE IS NO FALL DAMAGE"
+label_settings = ExtResource("19_usm4b")
+
+[node name="Label6" type="Label" parent="Hints2"]
+offset_left = 1961.0
+offset_top = 324.0
+offset_right = 2092.0
+offset_bottom = 338.0
+text = "WATCH OUT FOR CARS"
+label_settings = ExtResource("19_usm4b")
 
 [connection signal="body_entered" from="ToFall" to="ToFall" method="_on_body_entered"]
 

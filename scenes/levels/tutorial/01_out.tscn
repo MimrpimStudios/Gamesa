@@ -323,31 +323,33 @@ volume_db = 10.0
 [node name="Hints" type="Node" parent="."]
 
 [node name="Label2" type="Label" parent="Hints"]
-offset_left = 809.0
-offset_top = 292.0
-offset_right = 916.0
-offset_bottom = 340.0
-text = "YOU CAN JUMP BY 
-\"W\" \"SPACE\" OR 
-BY ARROW UP"
+offset_left = 806.0
+offset_top = 302.0
+offset_right = 913.0
+offset_bottom = 350.0
+text = "JUMP WITH 'W'
+'SPACE'
+OR UP ARROW"
 label_settings = ExtResource("19_2mrnh")
+horizontal_alignment = 1
 
 [node name="Label7" type="Label" parent="Hints"]
 offset_left = 555.0
 offset_top = 291.0
-offset_right = 796.0
+offset_right = 709.0
 offset_bottom = 339.0
-text = "YOU CAN PRESS \"ESC\" FOR PAUSING
-(SAVING IS AUTOMATIC, YOU CAN
-SEE SAVING... TEXT IN THE RIGHT CORNER)"
+text = "PRESS 'ESC' TO PAUSE
+(AUTO-SAVING IS
+INDICATED IN THE CORNER)"
 label_settings = ExtResource("19_2mrnh")
+horizontal_alignment = 1
 
 [node name="Label4" type="Label" parent="Hints"]
 offset_left = 1443.0
 offset_top = 296.0
 offset_right = 1589.0
 offset_bottom = 327.0
-text = "TRY TO GFIND ANOTHER
+text = "TRY TO FIND ANOTHER
 WAY AROUND THE HOLE..."
 label_settings = ExtResource("19_2mrnh")
 
@@ -362,9 +364,9 @@ label_settings = ExtResource("19_2mrnh")
 [node name="Label6" type="Label" parent="Hints"]
 offset_left = 1961.0
 offset_top = 324.0
-offset_right = 2119.0
-offset_bottom = 372.0
-text = "AVOID CARS"
+offset_right = 2092.0
+offset_bottom = 338.0
+text = "WATCH OUT FOR CARS"
 label_settings = ExtResource("19_2mrnh")
 
 [node name="TownChanger" type="Area2D" parent="."]

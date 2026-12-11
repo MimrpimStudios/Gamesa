@@ -162,13 +162,13 @@ bus = &"Music"
 [node name="Hints" type="Node" parent="."]
 
 [node name="Label2" type="Label" parent="Hints"]
-offset_left = 378.0
+offset_left = 370.0
 offset_top = 278.0
-offset_right = 554.0
+offset_right = 546.0
 offset_bottom = 343.0
-text = "CONGRATULATTIONS! YOU
-FINISHED THE GAME
-SIT ON THE   
+text = "CONGRATULATIONS! YOU
+BEAT THE GAME!
+SIT ON THE
 COUCH FOR CREDITS..."
 label_settings = ExtResource("10_o160g")
 horizontal_alignment = 1
