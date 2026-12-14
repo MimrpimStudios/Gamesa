@@ -230,7 +230,7 @@ offset_left = -384.0
 offset_right = 384.0
 offset_bottom = 110.0
 grow_horizontal = 2
-text = "Volume checker..."
+text = "Volume check..."
 label_settings = SubResource("LabelSettings_upwsg")
 
 [node name="Label2" type="Label" parent="."]
@@ -243,8 +243,9 @@ offset_top = 88.0
 offset_right = 940.0
 offset_bottom = 198.0
 grow_horizontal = 2
-text = "Set your volume to the some value and click the \"Test!\" button and repeat this process until the volume is Good. 
-!DO NOT CHANGE IT DURING THE GAME PLAY!"
+text = "Set your volume to a suitable level and click the \"Test!\" button.
+Repeat this process until the volume sounds good.
+Do not change it during gameplay!"
 label_settings = SubResource("LabelSettings_36h3l")
 horizontal_alignment = 1
 vertical_alignment = 1

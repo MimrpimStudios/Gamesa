@@ -24,13 +24,13 @@ func _ready() -> void:
 
 
 func _process(_delta: float) -> void:
-	# FÁZE 1: Čekáme, až zemřou první dvě krysy
+	# Phase 1
 	#if boss_phase == 1:
 	#	if not is_instance_valid(rat) and not is_instance_valid(rat_2):
-	#		print("První fáze hotova, jdeme na druhou!")
-	#		boss_phase = 2 # Přepneme na fázi 2
+	#		print("Going into phase 2!")
+	#		boss_phase = 2
 	#
-	# FÁZE 2: Spawne nové krysy (proběhne jen jednou díky změně fáze na 3)
+	# Phase 2
 	#if boss_phase == 2:
 	#	two_rat = rat_template.duplicate()
 	#	two_rat.global_position = Vector2(1705.0, 402.0)
@@ -40,16 +40,16 @@ func _process(_delta: float) -> void:
 	#	two_rat_2.global_position = Vector2(1326.0, 402.0)
 	#	add_child(two_rat_2)
 	#	
-	#	boss_phase = 3 # Okamžitě změníme fázi, aby se znovu nespawnovaly!
-	#	print("Dvě nové krysy se objevily!")
+	#	boss_phase = 3
+	#	print("Spawned 2 more rats!")
 	#
-	# FÁZE 3: Čekáme na smrt nových krys
+	# Phase 3
 	#if boss_phase == 3:
 	#	if not is_instance_valid(two_rat) and not is_instance_valid(two_rat_2):
-	#		print("Boss poražen!")
-	#		boss_phase = 4 # Konec boje
+	#		print("Boss is dead!")
+	#		boss_phase = 4 # End of fight
 	if not is_instance_valid(rat) and not is_instance_valid(rat_2) and not boss_phase == 4:
-		print("Boss poražen!")
+		print("Boss is dead!")
 		boss_phase = 4 # Konec boje
 		animation_player.play("music-off")
 

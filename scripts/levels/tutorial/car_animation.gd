@@ -17,24 +17,23 @@ func _ready() -> void:
 		var anim_name = data[0]
 		var start_time = data[1]
 
-		# Kontrola, jestli uzel existuje, aby ti to nespadlo
+		# Node check
 		if player and player.has_animation(anim_name):
 			var anim = player.get_animation(anim_name)
 
-			# Vynutíme looping přímo v kódu (jistota je jistota)
+			# Force loop mode
 			anim.loop_mode = Animation.LOOP_LINEAR
 
-			# Spustíme animaci
+			# Start animation
 			player.play(anim_name, -1, 1.3)
 
-			# Vypočítáme správný startovní čas (modulo)
-			# Pokud je animace kratší než start_time, začne v odpovídajícím bodě smyčky
+			# Calculate the correct start time
 			var real_start = fmod(start_time, anim.length)
 
-			# Posuneme na čas a zaktualizujeme vizuál (true)
+			# Update the game
 			player.seek(real_start, true)
 		else:
-			print("Chyba: AnimationPlayer nebo animace ", anim_name, " nenalezena!")
+			print("Error: AnimationPlayer or animation ", anim_name, " not found!")
 
 
 func _process(_delta: float) -> void:
