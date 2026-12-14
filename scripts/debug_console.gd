@@ -15,13 +15,14 @@ var commands = [
 ]
 var syntax = [
 	" - Shows all available commands",
-	" - Clears console",
+	" - Clears the console",
 	" <set|reset> <float> - Sets the player speed",
-	" - Enable god mode (can not turn off, only by killing itself in instakill like spikes etc.)",
-	" <level name|help> - changes level",
-	" - Exits the game with error code 0",
-	" <error message> - crashes the game",
-	" <scale> - changes the speed of engine to <scale>"
+	" - Enables god mode (cannot be disabled, except by instant-kill hazards like spikes, etc.)",
+	" <level name|help> - Changes the current level",
+	" - Exits the game cleanly with code 0",
+	" <error message> - Crashes the game",
+	" <scale> - Changes the engine time scale to <scale>",
+	" - Toggles the animation of police car in story 2 (or in main menu 2 type 'taxi')"
 ]
 
 @onready var root: CanvasLayer = $"."
