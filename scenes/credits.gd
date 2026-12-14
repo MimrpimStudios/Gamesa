@@ -26,3 +26,7 @@ func _on_video_stream_player_finished() -> void:
 		
 	else:
 		get_tree().change_scene_to_file(global_var.main_menu_scene)
+
+func _input(_event: InputEvent) -> void:
+	if Input.is_action_just_pressed("esc"):
+		get_tree().change_scene_to_file(global_var.main_menu_scene)
