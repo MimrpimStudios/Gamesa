@@ -83,7 +83,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 2, 4),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 1,
-"values": ["", "AND NOW TO THE POLICE!", ""]
+"values": ["", "AND NOW, TO THE POLICE!", ""]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_xa1qu"]
