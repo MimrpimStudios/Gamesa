@@ -23,7 +23,7 @@ func _ready() -> void:
 	await get_tree().create_timer(rng).timeout
 	reload_all_resources()
 	await get_tree().create_timer(rng).timeout
-	label.text = "Trying to make cursor diferent..."
+	label.text = "Trying to make cursor different..."
 	update_project_settings_cursor()
 	await get_tree().create_timer(rng).timeout
 	label.text = "Finalizing..."
@@ -47,24 +47,22 @@ func spustit_udalost() -> void:
 	label.text = "Loading pumpkins..."
 	var pck_path = "res://assets/pck/hw.pck"
 	if ProjectSettings.load_resource_pack(pck_path):
-		print("HW pck patch loaded: " + pck_path)
+		print("Seasonal PCK pack loaded successfully: " + pck_path)
 	else:
-		printerr("Error: error loading pck from file: ", pck_path)
-
+		printerr("Error: Failed to load PCK file from: ", pck_path)
 
 
 func print_loaded_resources() -> void:
 	var loaded = get_loaded_resources()
-	print("\n=== LOADED IN RAM (%d) ===" % loaded.size())
+	print("\n=== LOADED RESOURCES IN RAM (%d) ===" % loaded.size())
 	for path in loaded.keys():
 		var instances: Array = loaded[path]
 		if not instances.is_empty():
 			var type_name = instances[0].get_class()
 			print("- [%s] (%d instances) -> %s" % [type_name, instances.size(), path])
-	print("===========================================\n")
+	print("=====================================\n")
 
 
-## Vyhledá všechny načtené zdroje v celém stromu scén.
 func get_loaded_resources() -> Dictionary:
 	var resources_map: Dictionary = {}
 	var visited_ids: Dictionary = {}
@@ -74,28 +72,27 @@ func get_loaded_resources() -> Dictionary:
 	return resources_map
 
 
-## Obnoví jeden konkrétní zdroj z disku
 func reload_resource(res_path: String) -> Resource:
 	if res_path.ends_with(".gd") or res_path.ends_with(".cs"):
-		push_error("ResourceReloader: Skripty nelze takto reloadnout, použij reload current scene.")
+		push_error("ResourceReloader: Scripts cannot be reloaded this way; reload the current scene instead.")
 		return null
 	if res_path.ends_with(".tscn") or res_path.ends_with(".scn"):
-		push_warning("ResourceReloader: PackedScene reload neaktualizuje již existující instance. Musíš je znovu instancovat.")
+		push_warning("ResourceReloader: Reloading a PackedScene does not update existing instances. Re-instantiate them instead.")
 	
 	if "::" in res_path or not ResourceLoader.exists(res_path):
-		push_error("ResourceReloader: Soubor/zdroj neexistuje nebo je pod-zdrojem: " + res_path)
+		push_error("ResourceReloader: File or resource does not exist or is a sub-resource: " + res_path)
 		return null
 
 	var new_res = ResourceLoader.load(res_path, "", ResourceLoader.CACHE_MODE_REPLACE)
 	if not new_res:
-		push_error("ResourceReloader: Nepodařilo se načíst: " + res_path)
+		push_error("ResourceReloader: Failed to load: " + res_path)
 		return null
 
 	new_res.take_over_path(res_path)
 
 	var loaded_map = get_loaded_resources()
 	if not loaded_map.has(res_path):
-		print("ResourceReloader: Zdroj '%s' načten, ale nebyl nalezen odkaz ve scéně." % res_path)
+		print("ResourceReloader: Resource '%s' loaded, but no reference was found in the scene." % res_path)
 		return new_res
 
 	var replace_map: Dictionary = {}
@@ -110,24 +107,22 @@ func reload_resource(res_path: String) -> Resource:
 		replaced_count = _replace_in_node(get_tree().root, replace_map, visited_ids, visited_nodes)
 
 	new_res.emit_changed()
-	print("ResourceReloader: '%s' obnoven (%d referencí)." % [res_path, replaced_count])
+	print("ResourceReloader: '%s' reloaded (%d references)." % [res_path, replaced_count])
 	return new_res
 
 
-## Obnoví VŠECHNY načtené zdroje
 func reload_all_resources() -> void:
 	var loaded_map = get_loaded_resources()
 	if loaded_map.is_empty():
-		print("ResourceReloader: Žádné zdroje k obnovení.")
+		print("ResourceReloader: No resources to reload.")
 		return
 
-	print("ResourceReloader: Hromadný reload %d cest..." % loaded_map.size())
+	print("ResourceReloader: Bulk reloading %d paths..." % loaded_map.size())
 
 	var replace_map: Dictionary = {}
 	var reloaded_count: int = 0
 
 	for res_path in loaded_map.keys():
-		# Přeskoč skripty, scény a interní pod-zdroje (s "::")
 		if res_path.ends_with(".gd") or res_path.ends_with(".tscn") or res_path.ends_with(".scn") or res_path.ends_with(".cs") or "::" in res_path:
 			continue
 		if not ResourceLoader.exists(res_path):
@@ -154,10 +149,8 @@ func reload_all_resources() -> void:
 			if new_res is Resource:
 				new_res.emit_changed()
 
-	print("ResourceReloader: Hotovo. Obnoveno %d souborů, nahrazeno %d referencí." % [reloaded_count, total_replaced_refs])
+	print("ResourceReloader: Done. Reloaded %d files, replaced %d references." % [reloaded_count, total_replaced_refs])
 
-
-# --- INTERNÍ METODY SKENOVÁNÍ ---
 
 func _scan_node_for_resources(node: Node, map: Dictionary, visited_res: Dictionary, visited_nodes: Dictionary) -> void:
 	if not node: return
@@ -204,8 +197,6 @@ func _register_resource(res: Resource, map: Dictionary, visited_res: Dictionary,
 		var val = res.get(prop["name"])
 		_scan_value_for_resources(val, map, visited_res, visited_nodes)
 
-
-# --- INTERNÍ METODY NAHRAZOVÁNÍ ---
 
 func _replace_in_node(node: Node, replace_map: Dictionary, visited_res: Dictionary, visited_nodes: Dictionary) -> int:
 	if not node: return 0
@@ -298,7 +289,7 @@ func _evaluate_and_replace(val: Variant, replace_map: Dictionary, visited_res: D
 	return result
 
 func load_patches():
-	print("loading patches...")
+	print("Loading patches...")
 	load_all_patches()
 
 func load_all_patches():
@@ -321,17 +312,16 @@ func load_all_patches():
 					var success = ProjectSettings.load_resource_pack(full_path)
 					
 					if success:
-						print("Úspěšně načten patch: ", file_name)
+						print("Successfully loaded patch: ", file_name)
 					else:
-						push_error("Chyba při načítání patche: " + file_name)
+						push_error("Failed to load patch: " + file_name)
 						
 			file_name = dir.get_next()
 		
 		dir.list_dir_end()
 	else:
-		print("Složka 'patches' nebyla nalezena na cestě: ", patches_dir_path)
+		print("Directory 'patches' not found at path: ", patches_dir_path)
 
-## Obnoví custom kurzor nastavený v ProjectSettings
 func update_project_settings_cursor() -> void:
 	var cursor_path: String = ProjectSettings.get_setting("display/mouse_cursor/custom_image", "")
 	
