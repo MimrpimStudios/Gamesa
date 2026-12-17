@@ -68,9 +68,8 @@ func _on_line_edit_text_submitted(text: String) -> void:
 	var arg2 = text.get_slice(" ", 2)
 
 	if not command in commands:
-		rich_text_label.append_text("Invalid command " + command + "\n")
-		rich_text_label.append_text("Type help for list of commands\n")
-		
+		rich_text_label.append_text("Invalid command: " + command + "\n")
+		rich_text_label.append_text("Type 'help' for a list of commands.\n")
 	elif command == "help":
 		rich_text_label.append_text("Available commands: \n")
 		for i in range(commands.size()):
@@ -96,7 +95,7 @@ func _on_line_edit_text_submitted(text: String) -> void:
 	elif command == "god":
 		global_var.player_max_health = 999
 		global_var.player_health = 999
-		rich_text_label.append_text("Godmode on\n")
+		rich_text_label.append_text("God mode enabled\n")
 	elif command == "level":
 		# KONTROLA: arg1 nesmí být null a zároveň nesmí být prázdný string
 		if arg1 and arg1 != "":
@@ -115,7 +114,7 @@ func _on_line_edit_text_submitted(text: String) -> void:
 				
 				if hledana_konstanta in konstanty:
 					var scene = konstanty[hledana_konstanta]
-					rich_text_label.append_text("Changing level into " + str(scene) + "\n")
+					rich_text_label.append_text("Changing level to " + str(scene) + "\n")
 					SewersMusic.stop()
 					get_tree().change_scene_to_file(scene)
 				else:
@@ -130,7 +129,7 @@ func _on_line_edit_text_submitted(text: String) -> void:
 		OS.crash(arg1)
 	elif command == "timescale":
 		Engine.time_scale = float(arg1)
-		rich_text_label.append_text("Timescale of engine is changet to " + arg1 + " \n")
+		rich_text_label.append_text("Engine time scale changed to " + arg1 + "\n")
 	elif command == "taxi":
 		global_var.play_car = not global_var.play_car
 		if global_var.play_car:
