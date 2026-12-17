@@ -47,22 +47,20 @@ func spustit_udalost() -> void:
 	label.text = "Loading pumpkins..."
 	var pck_path = "res://assets/pck/hw.pck"
 	if ProjectSettings.load_resource_pack(pck_path):
-		print("Sezónní PCK balíček byl úspěšně načten: " + pck_path)
+		print("HW pck patch loaded: " + pck_path)
 	else:
-		printerr("Chyba: Nepodařilo se načíst PCK soubor z: ", pck_path)
+		printerr("Error: error loading pck from file: ", pck_path)
 
 
-# --- VEŘEJNÉ METODY ---
 
-## Vytiskne přehled všech aktuálně načtených zdrojů v RAM a jejich typů.
 func print_loaded_resources() -> void:
 	var loaded = get_loaded_resources()
-	print("\n=== SEZNAM NAČTENÝCH ZDROJŮ V RAM (%d) ===" % loaded.size())
+	print("\n=== LOADED IN RAM (%d) ===" % loaded.size())
 	for path in loaded.keys():
 		var instances: Array = loaded[path]
 		if not instances.is_empty():
 			var type_name = instances[0].get_class()
-			print("- [%s] (%d instancí) -> %s" % [type_name, instances.size(), path])
+			print("- [%s] (%d instances) -> %s" % [type_name, instances.size(), path])
 	print("===========================================\n")
 
 

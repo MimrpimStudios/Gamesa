@@ -9,10 +9,10 @@ func _ready() -> void:
 	get_launcher_info()
 	if global_var.launcher_type != "":
 		if global_var.launcher_type == "GUI":
-			print("you using gui")
+			print("Game started using GUI launcher.")
 			print(global_var.launcher_version)
 		elif global_var.launcher_type == "CLI":
-			print("you using cli")
+			print("Game started using CLI launcher.")
 			print(global_var.launcher_version)
 		else:
 			print("you liar")

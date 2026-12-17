@@ -5,8 +5,8 @@ extends CharacterBody2D
 @onready var animated_sprite_2_dtail: AnimatedSprite2D = $AnimatedSprite2Dtail
 @onready var ray_cast_2d: RayCast2D = $RayCast2D
 
-const SPEED = 100 # 300 je na krysu docela dost, ale záleží na tobě
-var direction = 1 # Začneme doprava (1)
+const SPEED = 100
+var direction = 1 # Right
 
 
 func _ready() -> void:
@@ -14,13 +14,12 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	# Gravitace
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 
-	# Detekce zdi a otočení
+	# Wall detection
 	if ray_cast_2d.is_colliding():
-		direction *= -1 # Otočí směr (z 1 na -1 a naopak)
+		direction *= -1 # Flip direciton
 		update_direction_visuals()
 
 	velocity.x = direction * SPEED
@@ -31,12 +30,10 @@ func _physics_process(delta: float) -> void:
 func update_direction_visuals():
 	var is_left = direction == 1
 
-	# Otočení spritů
+	# Sprite flip
 	animated_sprite_2d_body.flip_h = is_left
 	animated_sprite_2d_head.flip_h = is_left
 	animated_sprite_2_dtail.flip_h = is_left
 
-	# OTOČENÍ RAYCASTU: Aby se díval tam, kam jdeme
-	# Pokud míří doprava (např. target position x = 50), 
-	# vynásobíme to směrem.
+	# Raycast flip
 	ray_cast_2d.target_position.x = abs(ray_cast_2d.target_position.x) * direction

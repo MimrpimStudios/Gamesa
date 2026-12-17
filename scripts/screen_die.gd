@@ -4,7 +4,6 @@ extends Control
 @onready var label_count: Label = $LabelCount
 @onready var timer: Timer = $"../Timer"
 
-# Nedávej sem @onready, inicializujeme ho bezpečně v _ready()
 var timer_killzone: Timer
 
 # Called when the node enters the scene tree for the first time.

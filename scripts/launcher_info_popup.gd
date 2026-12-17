@@ -7,7 +7,7 @@ extends AcceptDialog
 func _ready() -> void:
 	popup_win.hide()
 	if global_var.launcher_type == "":
-		print("showing popup")
+		print("Showing popup.")
 		popup_win.show()
 
 

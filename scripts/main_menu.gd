@@ -42,7 +42,7 @@ func _on_new_game_button_pressed() -> void:
 
 func _on_continue_game_button_pressed() -> void:
 	global_var.level = global_var.load_level()
-	print("Going to: " + str(global_var.level))
+	print("Loading: " + str(global_var.level))
 	get_tree().change_scene_to_file(global_var.level)
 
 
