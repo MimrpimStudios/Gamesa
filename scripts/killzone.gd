@@ -7,11 +7,10 @@ extends Area2D
 func _on_body_entered(body):
 	if body.name == "Player":
 		global_var.player_health = global_var.player_health - damage
-		print("Giving to the " + str(body) + " damage: " + str(damage))
+		print("Dealing damage ", damage, " to ", body)
 	else:
-		print("Killing body: " + str(body) + " with Node name: " + body.name)
+		print("Killing body: ", body, " (node name: ", body.name, ")")
 		body.get_node("CollisionShape2D").queue_free()
-
 
 func _process(_delta: float) -> void:
 	if global_var.is_player_dead and timer.is_stopped():
