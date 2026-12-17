@@ -16,9 +16,7 @@ func _process(_delta: float) -> void:
 
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("esc"):
-		# Bezpečně zkontrolujeme, zda scéna existuje a zda nejsme v menu
 		if tree.current_scene and not tree.current_scene.scene_file_path in global_var.menus:
-			# Překlopí viditelnost (pokud je true, bude false a naopak)
 			if not visible:
 				visible = true
 				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

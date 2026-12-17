@@ -33,19 +33,17 @@ var syntax = [
 @onready var panel: Panel = $UI_Container/Panel
 
 var player = null
-# Proměnná pro uložení původního režimu myši před otevřením konzole
 var PREVIOUS_MOUSE_MODE = Input.MOUSE_MODE_CAPTURED 
 
 func _ready() -> void:
-	root.hide() # Na začátku hru startujeme se skrytou konzolí
+	root.hide()
 
 func _input(_event: InputEvent) -> void:
 	if Input.is_action_just_pressed("console"):
-		is_open = !is_open # Prohodí true/false
+		is_open = !is_open
 		
 		if is_open:
-			# OTEVŘENÍ KONZOLE
-			PREVIOUS_MOUSE_MODE = Input.mouse_mode # Uložíme si, jak to měl hráč předtím
+			PREVIOUS_MOUSE_MODE = Input.mouse_mode
 			root.show()
 			line_edit.clear()
 			await get_tree().create_timer(0.1).timeout
@@ -53,13 +51,12 @@ func _input(_event: InputEvent) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			global_var.player_movement = false
 		else:
-			# ZAVŘENÍ KONZOLE
 			root.hide()
-			Input.mouse_mode = PREVIOUS_MOUSE_MODE # Vrátíme myš do původního stavu
+			Input.mouse_mode = PREVIOUS_MOUSE_MODE
 			global_var.player_movement = true
 
 func _on_line_edit_text_submitted(text: String) -> void:
-	text = text.strip_edges() # Odstraní nechtěné mezery na začátku/konci
+	text = text.strip_edges()
 	if text == "":
 		return
 		
@@ -97,7 +94,6 @@ func _on_line_edit_text_submitted(text: String) -> void:
 		global_var.player_health = 999
 		rich_text_label.append_text("God mode enabled\n")
 	elif command == "level":
-		# KONTROLA: arg1 nesmí být null a zároveň nesmí být prázdný string
 		if arg1 and arg1 != "":
 			var konstanty = global_var.get_script().get_script_constant_map()
 			

@@ -142,4 +142,4 @@ func save_is_story_2(save: bool = true):
 		print("Saving story_2...")
 		var save_file = FileAccess.open("user://story_2.bool", FileAccess.WRITE)
 		save_file.store_line("https://youtube.com/@mimrpim")
-		save_file.close() # Nezapomeňte soubor také zavřít
+		save_file.close()

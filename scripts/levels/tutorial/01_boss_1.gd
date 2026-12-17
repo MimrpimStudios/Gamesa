@@ -12,8 +12,6 @@ var two_rat_2: CharacterBody2D
 
 
 func _ready() -> void:
-	# DŮLEŽITÉ: duplicate() vytvoří kopii, ale ta není ve scéně (orphan node).
-	# To je přesně to, co chceme pro šablonu.
 	rat_template = rat.duplicate()
 
 	global_var.player_movement = true
