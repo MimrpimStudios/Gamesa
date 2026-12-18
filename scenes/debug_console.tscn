@@ -49,8 +49,8 @@ offset_left = -416.0
 offset_right = 416.0
 offset_bottom = 113.0
 grow_horizontal = 2
-text = "DEBUG CONSOLE
-TO HIDE THIS CONSOLE, PRESS THE KEY BELOW THE \"ESC\" KEY"
+text = "Debug console
+To hide this console, press the key below the \"Esc\" key"
 label_settings = SubResource("LabelSettings_whr0r")
 horizontal_alignment = 1
 uppercase = true
