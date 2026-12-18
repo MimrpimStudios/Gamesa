@@ -354,6 +354,7 @@ grow_horizontal = 2
 grow_vertical = 2
 text = "A few seconds later..."
 label_settings = SubResource("LabelSettings_oo287")
+uppercase = true
 
 [connection signal="body_entered" from="DoorHouseOut" to="DoorHouseOut" method="_on_body_entered"]
 [connection signal="body_exited" from="DoorHouseOut" to="DoorHouseOut" method="_on_body_exited"]
