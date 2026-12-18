@@ -53,7 +53,6 @@ text = "Debug console
 To hide this console, press the key below the \"Esc\" key"
 label_settings = SubResource("LabelSettings_whr0r")
 horizontal_alignment = 1
-uppercase = true
 
 [node name="RichTextLabel" type="RichTextLabel" parent="UI_Container/Panel"]
 layout_mode = 1
