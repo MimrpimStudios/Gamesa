@@ -1,4 +1,4 @@
-[gd_scene load_steps=57 format=3 uid="uid://dq54mkvqd01km"]
+[gd_scene load_steps=59 format=3 uid="uid://dq54mkvqd01km"]
 
 [ext_resource type="Script" uid="uid://bw7vipfxcwatg" path="res://scenes/story_02/main_menu_2.gd" id="1_3arye"]
 [ext_resource type="PackedScene" uid="uid://pu81h36gpgi4" path="res://scenes/story_02/basement/basement_01_screenshoot.tscn" id="2_dvioc"]
@@ -12,6 +12,7 @@
 [ext_resource type="FontFile" uid="uid://bsfa8tx5aqdke" path="res://assets/GamesaTestFont.ttf" id="6_wjlw1"]
 [ext_resource type="Script" uid="uid://dofvb0j6jocw0" path="res://scenes/label_credits.gd" id="7_h4xja"]
 [ext_resource type="PackedScene" uid="uid://byddkyx6nf7v" path="res://scenes/story_02/town_01_screenshoot.tscn" id="7_olecc"]
+[ext_resource type="PackedScene" uid="uid://da4e040m8eqkp" path="res://scenes/story_02/in_car_screenshoot.tscn" id="8_3cbg4"]
 [ext_resource type="PackedScene" uid="uid://ojo6o0mg2nvv" path="res://scenes/story_02/police_01_screenshoot.tscn" id="8_dds4q"]
 [ext_resource type="Texture2D" uid="uid://bl8ubvai1nb5m" path="res://assets/Textures/buttons.png" id="8_olecc"]
 [ext_resource type="Texture2D" uid="uid://c7ur1guja3ix4" path="res://assets/Textures/exit.png" id="9_dds4q"]
@@ -32,6 +33,7 @@
 [ext_resource type="Script" uid="uid://cp31gnbcyvnd2" path="res://scenes/story_02/splash_label.gd" id="22_3arye"]
 [ext_resource type="Script" uid="uid://c1jfkk7385x3k" path="res://scenes/story_02/arrow_story_1.gd" id="26_la5lj"]
 [ext_resource type="Texture2D" uid="uid://dhq46w2vm7uhi" path="res://assets/Textures/arrow_better_shadow.png" id="28_h4xja"]
+[ext_resource type="Script" uid="uid://cr5x7nh1s8wjo" path="res://scenes/story_02/taxi_anim_egg.gd" id="33_y0p2a"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a8gd2"]
 
@@ -261,6 +263,11 @@ scale = Vector2(5, 5)
 [node name="02_town" parent="." instance=ExtResource("7_olecc")]
 visible = false
 position = Vector2(-54662, 2558.0002)
+scale = Vector2(5, 5)
+
+[node name="car" parent="." instance=ExtResource("8_3cbg4")]
+visible = false
+position = Vector2(-7987, 2558)
 scale = Vector2(5, 5)
 
 [node name="Police01" parent="." instance=ExtResource("8_dds4q")]
@@ -615,6 +622,9 @@ text = "Story 1"
 label_settings = SubResource("LabelSettings_dds4q")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="TaxiAnimEgg" type="Node" parent="."]
+script = ExtResource("33_y0p2a")
 
 [connection signal="mouse_entered" from="Debug/LabelCredits" to="Debug/LabelCredits" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Debug/LabelCredits" to="Debug/LabelCredits" method="_on_mouse_exited"]

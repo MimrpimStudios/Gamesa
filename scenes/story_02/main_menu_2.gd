@@ -15,6 +15,7 @@ extends Control
 @onready var _02_town: Node2D = $"02_town"
 @onready var police_01: Node2D = $Police01
 @onready var _01_house_in_end: Node2D = $"01HouseInEnd"
+@onready var car: Node2D = $car
 
 const PLAYER_ROPE_CHAIR_BROKEN = preload("uid://c3y05odf08dpn")
 
@@ -55,6 +56,10 @@ func _ready() -> void:
 		_01_house_in_end.show()
 	else:
 		_01_house_in_end.hide()
+	if global_var.load_level_story_2() == global_var.story_2_in_car_scene:
+		car.show()
+	else:
+		car.hide()
 
 	if continue_game_button.disabled:
 		_00_house_story.show()

@@ -27,7 +27,7 @@ func _input(_event: InputEvent) -> void:
 
 func _on_continue_pressed() -> void:
 	visible = false
-
+	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 
 func _on_main_menu_pressed() -> void:
 	visible = false
