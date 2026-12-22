@@ -60,7 +60,3 @@ func panel_hide():
 	texture_button_exit.show()
 	texture_button_play.show()
 	game_choose_panel.hide()
-
-
-func _on_delete_player_data_texture_button_pressed() -> void:
-	pass # Replace with function body.
