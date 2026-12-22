@@ -1,4 +1,4 @@
-[gd_scene load_steps=51 format=3 uid="uid://ba3rh4lpjn6uy"]
+[gd_scene load_steps=55 format=3 uid="uid://ba3rh4lpjn6uy"]
 
 [ext_resource type="Texture2D" uid="uid://bl8ubvai1nb5m" path="res://assets/Textures/buttons.png" id="1_l6cm7"]
 [ext_resource type="Script" uid="uid://mq84efn1ivgx" path="res://scripts/main_menu.gd" id="1_wu84c"]
@@ -25,6 +25,7 @@
 [ext_resource type="Script" uid="uid://c1s517mfh8j1x" path="res://scenes/story_2_arrow.gd" id="23_1dfpl"]
 [ext_resource type="Texture2D" uid="uid://dhq46w2vm7uhi" path="res://assets/Textures/arrow_better_shadow.png" id="24_qywvv"]
 [ext_resource type="Script" uid="uid://cwgxl0eqls12u" path="res://scenes/label_hw.gd" id="25_3wgol"]
+[ext_resource type="Script" uid="uid://bdh58jr35heb4" path="res://scenes/delete_player_data_texture_button.gd" id="26_1acrt"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_a8gd2"]
 
@@ -227,6 +228,19 @@ shadow_size = 4
 shadow_color = Color(0, 0, 0, 1)
 shadow_offset = Vector2(4, 4)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_1acrt"]
+atlas = ExtResource("1_l6cm7")
+region = Rect2(192, 48, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vr8o3"]
+atlas = ExtResource("1_l6cm7")
+region = Rect2(208, 48, 16, 16)
+
+[sub_resource type="LabelSettings" id="LabelSettings_1a85y"]
+font = ExtResource("5_tbmy8")
+font_size = 32
+shadow_color = Color(0, 0, 0, 1)
+
 [node name="MainMenu" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -380,20 +394,6 @@ grow_vertical = 2
 texture_normal = SubResource("AtlasTexture_wu84c")
 texture_pressed = SubResource("AtlasTexture_8ln24")
 stretch_mode = 0
-
-[node name="LauncherInfoDialog" type="AcceptDialog" parent="."]
-oversampling_override = 1.0
-title = "Warning!"
-initial_position = 2
-size = Vector2i(450, 138)
-unresizable = true
-always_on_top = true
-popup_window = true
-ok_button_text = "Open website for downloading latest launcher version"
-dialog_text = "                       You are not using our launcher
-                           or using outdated version!"
-dialog_close_on_escape = false
-script = ExtResource("13_rcqid")
 
 [node name="GameChoosePanel" type="Panel" parent="."]
 visible = false
@@ -617,11 +617,65 @@ grow_horizontal = 2
 grow_vertical = 0
 color = Color(0, 0, 0, 1)
 
+[node name="DeletePlayerDataTextureButton" type="TextureButton" parent="."]
+layout_mode = 1
+offset_right = 56.0
+offset_bottom = 56.0
+texture_normal = SubResource("AtlasTexture_1acrt")
+texture_pressed = SubResource("AtlasTexture_vr8o3")
+stretch_mode = 5
+script = ExtResource("26_1acrt")
+
+[node name="Label" type="Label" parent="DeletePlayerDataTextureButton"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -56.5
+offset_right = 199.0
+offset_bottom = 56.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "Delete player data"
+label_settings = SubResource("LabelSettings_1a85y")
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ConfirmationDialog" type="ConfirmationDialog" parent="DeletePlayerDataTextureButton"]
+oversampling_override = 1.0
+title = "Delete player data confirmation"
+initial_position = 2
+size = Vector2i(450, 106)
+visible = true
+unresizable = true
+always_on_top = true
+popup_window = true
+ok_button_text = "Yes"
+dialog_text = "                 All of your progress will be deleted. 
+                     This action can not be undoed!"
+dialog_autowrap = true
+cancel_button_text = "No"
+
+[node name="LauncherInfoDialog" type="AcceptDialog" parent="DeletePlayerDataTextureButton"]
+oversampling_override = 1.0
+title = "Warning!"
+initial_position = 2
+size = Vector2i(450, 138)
+unresizable = true
+always_on_top = true
+popup_window = true
+ok_button_text = "Open website for downloading latest launcher version"
+dialog_text = "                       You are not using our launcher
+                           or using outdated version!"
+dialog_close_on_escape = false
+script = ExtResource("13_rcqid")
+
 [connection signal="mouse_entered" from="Debug/LabelCredits" to="Debug/LabelCredits" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="Debug/LabelCredits" to="Debug/LabelCredits" method="_on_mouse_exited"]
 [connection signal="pressed" from="TextureButtonPlay" to="." method="_on_texture_button_play_pressed"]
 [connection signal="pressed" from="TextureButtonExit" to="." method="_on_texture_button_exit_pressed"]
-[connection signal="confirmed" from="LauncherInfoDialog" to="LauncherInfoDialog" method="_on_confirmed"]
 [connection signal="pressed" from="GameChoosePanel/NewGameButton" to="." method="_on_new_game_button_pressed"]
 [connection signal="pressed" from="GameChoosePanel/ContinueGameButton" to="." method="_on_continue_game_button_pressed"]
 [connection signal="pressed" from="GameChoosePanel/BackButton" to="." method="_on_back_button_pressed"]
@@ -636,3 +690,5 @@ color = Color(0, 0, 0, 1)
 [connection signal="pressed" from="ArrowStory2/Button" to="ArrowStory2" method="_on_button_pressed"]
 [connection signal="mouse_entered" from="LabelHW" to="LabelHW" method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="LabelHW" to="LabelHW" method="_on_mouse_exited"]
+[connection signal="pressed" from="DeletePlayerDataTextureButton" to="." method="_on_delete_player_data_texture_button_pressed"]
+[connection signal="confirmed" from="DeletePlayerDataTextureButton/LauncherInfoDialog" to="DeletePlayerDataTextureButton/LauncherInfoDialog" method="_on_confirmed"]
