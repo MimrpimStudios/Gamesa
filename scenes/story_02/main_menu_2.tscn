@@ -279,15 +279,15 @@ scale = Vector2(5, 5)
 position = Vector2(-1330, -1054)
 scale = Vector2(5, 5)
 
-[node name="Label2" type="Label" parent="01HouseInEnd"]
-offset_left = 378.0
+[node name="Label3" type="Label" parent="01HouseInEnd"]
+offset_left = 368.0
 offset_top = 278.0
-offset_right = 554.0
+offset_right = 549.0
 offset_bottom = 343.0
-text = "CONGRATULATTIONS! YOU
-FINISHED THE STORY 2
-SIT ON THE   
-COUCH FOR THE CREDITS..."
+text = "CONGRATULATIONS! YOU
+FINISHED STORY 2.
+SIT ON THE
+  COUCH FOR THE MAIN MENU..."
 label_settings = ExtResource("10_hvs0l")
 horizontal_alignment = 1
 

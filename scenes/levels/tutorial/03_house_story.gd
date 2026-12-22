@@ -63,7 +63,7 @@ func story_02():
 	dialog_mother.text = "".to_upper()
 	await animation_player.animation_finished
 	await get_tree().create_timer(1.5).timeout
-	dialog_mother.text = "Now I am\nfealing much better...\n Thank you son!".to_upper()
+	dialog_mother.text = "Now I am\nfealing much better...\n Thank you!".to_upper()
 	await get_tree().create_timer(4.5).timeout
 	dialog_mother.text = "".to_upper()
 	await get_tree().create_timer(1).timeout

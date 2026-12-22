@@ -323,9 +323,9 @@ volume_db = 10.0
 [node name="Hints" type="Node" parent="."]
 
 [node name="Label2" type="Label" parent="Hints"]
-offset_left = 806.0
+offset_left = 805.0
 offset_top = 302.0
-offset_right = 913.0
+offset_right = 912.0
 offset_bottom = 350.0
 text = "JUMP WITH 'W'
 'SPACE'

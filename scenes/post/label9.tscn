@@ -26,5 +26,4 @@ HIS NAME IS MESS
 label_settings = SubResource("LabelSettings_unya1")
 horizontal_alignment = 1
 script = ExtResource("2_uyfra")
-time = 5.0
 scene = "res://scenes/post/label10.tscn"
